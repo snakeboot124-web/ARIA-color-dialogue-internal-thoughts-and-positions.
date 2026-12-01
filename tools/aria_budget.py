@@ -25,7 +25,7 @@ import re
 import sys
 from pathlib import Path
 
-BUDGET = 8000  # fork: raised from 7500 for the Thoughts, Condition and Broken Thoughts toggles
+BUDGET = 8500  # fork: raised from 7500 for the Thoughts, Condition, Broken Thoughts and Tracker toggles
 CHIBI_BUDGET = 4000            # the author, 2026-11-19 (was 3,550 before the Chibi correction)
 # SillyTavern's own counter (the number next to "Total Tokens:" in the prompt list, with the card and memory toggles off) against
 # characters / 4, the author's readings: the full edition's largest Chat Completions path showed 7,264 where characters / 4 gave
