@@ -1,3 +1,9 @@
+> **About this fork:** it adds two features ported from Freaky Frankenstein 5.6 to the full-edition **Chat Completions** presets (Base and every model config; the Chibi, Text Completions and Marinara editions are unchanged):
+> - **🧠 Thoughts & Position** (ON): a folded box after each reply with up to three characters' raw thoughts and where they are, what they're doing and wearing. Old boxes are kept out of the prompt by regex.
+> - **🌈 Colored Dialogue** (tones version ON; a plainer hex version is in the list, OFF): every character speaks in their own colour, with shout, whisper, measured and tremble styles drawn by the preset's regex.
+>
+> Import a full-edition Chat Completions preset into SillyTavern and allow its embedded regex scripts when asked.
+
 # ARIA 1.0 - Aria's Realistic Intelligence Assistance (The third generation of Realistic Frankenstein, based on Geechan's minimalist prompts)
 
 <p align="center">
