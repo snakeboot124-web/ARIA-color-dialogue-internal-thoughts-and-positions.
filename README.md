@@ -1,5 +1,5 @@
 > **About this fork:** it adds two features ported from Freaky Frankenstein 5.6 to the full-edition **Chat Completions** presets (Base and every model config; the Chibi, Text Completions and Marinara editions are unchanged):
-> - **🧠 Thoughts & Position** (ON): a folded box after each reply with up to three characters' raw thoughts and where they are, what they're doing and wearing. Old boxes are kept out of the prompt by regex.
+> - **🧠 Thoughts & Position** (ON): a folded box after each reply. Up to three characters get a thought from under the surface, in the odd shape their own mind thinks in, and every body in the scene, yours included, gets a position line: hands, legs, contact, and clothes, armour and gear as they stand (a torn cape stays torn). Regex keeps only the latest box in the AI's memory.
 > - **🌈 Colored Dialogue** (tones version ON; a plainer hex version is in the list, OFF): every character speaks in their own colour, with shout, whisper, measured and tremble styles drawn by the preset's regex.
 >
 > Import a full-edition Chat Completions preset into SillyTavern and allow its embedded regex scripts when asked.

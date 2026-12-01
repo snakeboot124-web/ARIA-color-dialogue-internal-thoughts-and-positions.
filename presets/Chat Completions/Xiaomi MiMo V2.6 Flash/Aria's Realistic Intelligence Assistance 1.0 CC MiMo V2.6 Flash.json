@@ -266,7 +266,7 @@
             "name": "🧠 Thoughts & Position",
             "system_prompt": false,
             "marker": false,
-            "content": "{{// Ported from Freaky Frankenstein's Internal Thoughts and Position. After the story, a small folded 🧠 box shows what up to three characters are thinking right now, in their own raw voice (secrets, lies and wants included), plus where each one is, what they're doing and what they're wearing. Nobody in the story can read it, and it never covers your character. The preset's regex scripts dress it up as a purple Thoughts & Position panel and keep old boxes out of the prompt, so it costs no memory over a long chat. Switch it off to save about 250 tokens.}}{{trim}}\n{{setvar::ariaThoughtsLine::- Thoughts: up to three characters present, the most involved first; each one's raw unspoken thought this instant, in their own voice, steering their next move; where they are, their hands and what they wear.}}{{setvar::ariaThoughtsGate::- Thoughts: after the prose and before any 🎲 or 💚 block, one <details><summary>🧠</summary></details> block, a line per character: Name | thinks: thought | at: position.}}{{trim}}\n<thoughts_box>\nAfter the prose and before any 🎲 or 💚 block, the reply carries one <details><summary>🧠</summary> block, plain text, one line per character for up to three characters present, the most involved first, {{user}} never:\nName | thinks: 10 to 40 words of raw, impulsive, unspoken thought in their own voice, fragments allowed, secrets, lies and wants included, the thought that drives their next move | at: where they are, what their hands do, what they wear, in a few words\nThe box is outside the story: no character reads it or acts on another's line, and the prose never narrates it.\n</thoughts_box>",
+            "content": "{{// Ported from Freaky Frankenstein's Internal Thoughts and Position. After the story, a small folded 🧠 box shows what's going on under the surface of up to three characters: what they won't say, what they're afraid of, the lie behind the smile, written in the odd, broken shape their own mind thinks in. Below them it tracks every body in the scene, yours included: posture, where each hand and leg is, who is touching whom, and the state of clothes, armour and gear, so a torn cape stays torn. Your line only records what you wrote and what was done to you, never a new move or thought. Nobody in the story can read the box. The preset's regex scripts draw it as a purple Thoughts & Position panel and keep only the latest box in the AI's memory. Switch it off to save about 450 tokens.}}{{trim}}\n{{setvar::ariaThoughtsLine::- Thoughts: body state carried from the last 🧠 box (torn stays torn, dropped stays where it fell) plus this turn's changes; for up to three characters present, the layer under what they show, the want, fear, shame or lie they won't say, in their own thinking shape; every body present, {{user}} included: posture, hands and limbs, contact, clothing and gear as they now stand.}}{{setvar::ariaThoughtsGate::- Thoughts: after the prose and before any 🎲 or 💚 block, one <details><summary>🧠</summary></details> block: Name | thinks: thought | at: body, for up to three characters, then {{user}} | at: body; thoughts keep their own odd shape, free of the prose rules; body state carries forward.}}{{trim}}\n<thoughts_box>\nAfter the prose and before any 🎲 or 💚 block, the reply carries one <details><summary>🧠</summary> block, plain text with no tags or markdown inside, one line per body, each line on its own:\nName | thinks: thought | at: body (up to three characters present, the most involved first)\n{{user}} | at: body (always last, never a thinks)\nthinks: 20 to 60 words from under the surface: what they won't say aloud, the want, fear, shame or lie behind their last act, the thing they notice and shove away, where it contradicts what they just said or showed. It is written in the shape this mind thinks in, exempt from <anti_slop>: fragments, run-ons, a thought cutting off another, self-corrections, loops, questions to themselves, a stray memory or image, a private nickname for someone. A careful mind drafts and redrafts, a frightened one circles, a crude one is blunt, a proud one argues with itself. Never a recap of their acts.\nat: up to 50 words of physical state: where they are and their posture; each hand and what it holds or touches; legs and weight; contact with any other body; clothing, armour and gear item by item as it stands, torn, loosened, wet, bloodied, missing or dropped and where it lies. Every change carries forward from the last box until the story undoes it. {{user}}'s line records only what the player wrote and what was done to {{user}}, never a new act or thought.\nNobody in the story reads the box: no character acts on another's line, and the prose never narrates it.\n</thoughts_box>",
             "role": "system",
             "injection_position": 0,
             "injection_depth": 4,
@@ -1124,7 +1124,7 @@
             },
             {
                 "id": "76e914ed-0eff-584c-9cd4-71479120d46a",
-                "scriptName": "ARIA - Keep 🧠 boxes out of the prompt (all depths, cache-safe)",
+                "scriptName": "ARIA - Keep only the latest 🧠 box in the prompt",
                 "findRegex": "/\\s*<details>\\s{0,8}<summary>\\s{0,8}🧠[^<]{0,60}<\\/summary>[\\s\\S]{0,8000}?<\\/details>/g",
                 "replaceString": "",
                 "trimStrings": [],
@@ -1136,14 +1136,31 @@
                 "promptOnly": true,
                 "runOnEdit": false,
                 "substituteRegex": 0,
-                "minDepth": null,
+                "minDepth": 2,
                 "maxDepth": null
             },
             {
                 "id": "21160ee8-2209-5d43-9227-38537b6ed7e7",
                 "scriptName": "ARIA UI - Thought rows",
-                "findRegex": "/^[ \\t]*(?:[-*•][ \\t]+)?\\**([^|\\n<>*]{1,40}?)\\**[ \\t]*\\|[ \\t]*thinks?:[ \\t]*([^|\\n]{1,800}?)[ \\t]*\\|[ \\t]*(?:at|position):[ \\t]*([^\\n<]{1,400}?)[ \\t]*$/gim",
-                "replaceString": "<div style=\"margin:6px 0;padding:6px 10px;background:rgba(0,0,0,0.25);border-radius:5px;\"><b style=\"color:#f9e2af;\">$1</b><div style=\"font-style:italic;color:#cdd6f4;margin:3px 0;\">💭 $2</div><div style=\"font-size:0.85em;color:#a6adc8;\">📍 $3</div></div>",
+                "findRegex": "/(^|>|\\n)[ \\t]*(?:[-*•][ \\t]+)?\\**([^|\\n<>*]{1,40}?)\\**[ \\t]*\\|[ \\t]*thinks?:[ \\t]*([^|\\n<]{1,1200}?)[ \\t]*\\|[ \\t]*(?:at|position|body):[ \\t]*([^\\n<|]{1,800}?)[ \\t]*(?=\\n|<|$)/gi",
+                "replaceString": "$1<div style=\"margin:6px 0;padding:6px 10px;background:rgba(0,0,0,0.25);border-radius:5px;\"><b style=\"color:#f9e2af;\">$2</b><div style=\"font-style:italic;color:#cdd6f4;margin:3px 0;\">💭 $3</div><div style=\"font-size:0.85em;color:#a6adc8;\">📍 $4</div></div>",
+                "trimStrings": [],
+                "placement": [
+                    2
+                ],
+                "disabled": false,
+                "markdownOnly": true,
+                "promptOnly": false,
+                "runOnEdit": false,
+                "substituteRegex": 0,
+                "minDepth": null,
+                "maxDepth": null
+            },
+            {
+                "id": "0d6c0f0e-6b1c-5a3e-9a51-a7e1a0a7b0d1",
+                "scriptName": "ARIA UI - Body-only rows (yours)",
+                "findRegex": "/(^|>|\\n)[ \\t]*(?:[-*•][ \\t]+)?\\**([^|\\n<>*]{1,40}?)\\**[ \\t]*\\|[ \\t]*(?:at|position|body):[ \\t]*([^\\n<|]{1,800}?)[ \\t]*(?=\\n|<|$)/gi",
+                "replaceString": "$1<div style=\"margin:6px 0;padding:6px 10px;background:rgba(0,0,0,0.25);border-radius:5px;\"><b style=\"color:#89b4fa;\">$2</b><div style=\"font-size:0.85em;color:#a6adc8;margin-top:3px;\">📍 $3</div></div>",
                 "trimStrings": [],
                 "placement": [
                     2
