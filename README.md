@@ -1,5 +1,6 @@
 > **About this fork:** it adds two features ported from Freaky Frankenstein 5.6 to the full-edition **Chat Completions** presets (Base and every model config; the Chibi, Text Completions and Marinara editions are unchanged):
 > - **🧠 Thoughts & Position** (ON): a folded box after each reply. Up to three characters get a thought from under the surface, in the odd shape their own mind thinks in, and every body in the scene, yours included, gets a position line: hands, legs, contact, and clothes, armour and gear as they stand (a torn cape stays torn). Regex keeps only the latest box in the AI's memory.
+> - **💥 Broken Thoughts** (ON, needs the 🧠 box): thoughts become 50 to 80 words of chaotic, broken fragments in the style of Freaky Frankenstein 6.0 Micro, kept inside the box so the story prose stays smooth.
 > - **❤️‍🩹 Condition** (ON, needs the 🧠 box): adds a health and stamina bar and a plain-words list of hurts to every body line, yours included. The numbers follow the story and carry over between replies.
 > - **🌈 Colored Dialogue** (tones version ON; a plainer hex version is in the list, OFF): every character speaks in their own colour, with shout, whisper, measured and tremble styles drawn by the preset's regex.
 >

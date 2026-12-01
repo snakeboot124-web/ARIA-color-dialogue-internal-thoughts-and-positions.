@@ -273,6 +273,17 @@
             "forbid_overrides": false
         },
         {
+            "identifier": "46596cb8-0d64-5c1e-9822-f7ec15d4dad6",
+            "name": "💥 Broken Thoughts",
+            "system_prompt": false,
+            "marker": false,
+            "content": "{{// Needs 🧠 Thoughts & Position. Switches the thoughts in the 🧠 box to Freaky Frankenstein Micro's style: 50 to 80 words of chaotic, broken, impulsive fragments with no full sentences, bent to each character and their mood. The fragment style stays inside the box, so the story prose keeps ARIA's own rules. Does nothing while the 🧠 box is off. About 30 tokens more per character per reply.}}{{trim}}\n{{#if .ariaThoughtsGate}}{{setvar::ariaThoughtsGate::- Thoughts: after the prose and before any 🎲 or 💚 block, one <details><summary>🧠</summary></details> block: Name | thinks: thought | at: body, for up to three characters, then {{user}} | at: body; each thought 50 to 80 words of broken fragments on one line, no full sentence; the prose itself keeps <anti_slop>; body state carries forward.}}<broken_thoughts>\nThis replaces the length and shape of thinks in <thoughts_box>. Each thinks is 50 to 80 words of chaotic, broken, impulsive fragments on one line, never a full sentence: half-words, cut-offs, a word repeated, a thought snapping to another mid-phrase, a jab at themselves, a want blurted then shoved down. The fragments bend to the character and their mood this instant: a proud mind sneers in clipped orders, a frightened one stutters and loops, a lustful one fixates, a calculating one counts. They carry the secret, the lie and the want under the surface, never a recap of acts.\nFragments belong to the box alone. The story prose keeps whole, flowing sentences under <anti_slop>.\nExample: Bluebell | thinks: a hello. one hello. father buys me a lion and the lion says hello. fine. smile. smile wider. he's watching my hands, is he, no, the tail, keep it still, still, Liondenia gets a letter about every twitch. Casimir's door. don't. don't look at it.\n</broken_thoughts>{{/if}}",
+            "role": "system",
+            "injection_position": 0,
+            "injection_depth": 4,
+            "forbid_overrides": false
+        },
+        {
             "identifier": "c3ebb06f-5a0d-5d75-b93c-13b1b16f3824",
             "name": "❤️‍🩹 Condition",
             "system_prompt": false,
@@ -792,6 +803,10 @@
                 },
                 {
                     "identifier": "1a5463ff-08b2-5071-b21e-02b9bd108bf5",
+                    "enabled": true
+                },
+                {
+                    "identifier": "46596cb8-0d64-5c1e-9822-f7ec15d4dad6",
                     "enabled": true
                 },
                 {
