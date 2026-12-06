@@ -1,6 +1,7 @@
 > **About this fork:** it adds features ported from Freaky Frankenstein 5.6 and 6.0 Micro and from Evening Truth's tracker to the full-edition **Chat Completions** presets (Base and every model config; the Chibi, Text Completions and Marinara editions are unchanged):
 > - **🧠 Thoughts & Position** (ON): a folded box after each reply with a card per body. Up to three characters get a thought from under the surface; everyone, you included, gets a position line (hands, legs, contact) and a looks line in the spirit of Evening Truth's tracker (current appearance, clothing, state, demeanour, what they carry). Regex keeps only the latest box in the AI's memory so everything carries over.
 > - **💥 Broken Thoughts** (ON, needs the 🧠 box): thoughts become 50 to 80 words of chaotic, broken fragments in the style of Freaky Frankenstein 6.0 Micro, kept inside the box so the story prose stays smooth.
+> - **👁️ Close Third (character's view)** (ON, replacing 👀 Hybrid POV, which is still in the list, OFF): third person, past tense, held close to the card's character, as Freaky Frankenstein's 3rd-person POV does but pinned to the character; you are seen from outside.
 > - **🌈 Colored Dialogue** (tones version ON; a plainer hex version is in the list, OFF): every character speaks in their own colour, with shout, whisper, measured and tremble styles drawn by the preset's regex.
 >
 > Import a full-edition Chat Completions preset into SillyTavern and allow its embedded regex scripts when asked.

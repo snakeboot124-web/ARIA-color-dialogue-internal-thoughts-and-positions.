@@ -150,6 +150,17 @@
             "forbid_overrides": false
         },
         {
+            "identifier": "58c8b5a6-df43-5e0f-b9b2-97c9e0e47b06",
+            "name": "👁️ Close Third (character's view)",
+            "system_prompt": false,
+            "marker": false,
+            "content": "{{// The story is told in third person, past tense, held close to the card's character: you see the scene through what they see, hear, feel and notice, coloured by what they make of it, so the world still gets a narrator's description but only as it reaches them. Other people's feelings show through faces, voices and moves the character can read, and can read wrong. Your character is seen from outside, by name or pronoun, never their thoughts. Freaky Frankenstein's 3rd-person POV made the same calls (past tense, everyone in third person, grounded in the immediate scene); this one pins it to the character. Pick this or 👀 Hybrid POV, never both. It adds its rule to the 🚪 Last-Mile Gate.}}{{trim}}\n<POV>\n{{setvar::ariaPovGate::- POV: 3rd person past tense, close on {{char}}; only what the character perceives and makes of it; {{user}} seen from outside, never {{user}}'s thoughts.}}Mode: 3rd person limited, past tense, held close to the card's character. Everyone, {{user}} included, is he, she, they or a name in narration. The scene is what the character sees, hears, feels and notices, coloured by what the character thinks of it; the world is described as it reaches the character's senses, grounded in the immediate scene. Others' feelings show only through what the character can read in faces, voices and moves, and the character can read them wrong. {{user}} is seen from outside: what the player wrote and what the character notices, never {{user}}'s thoughts. When that character is absent, or the card is a narrator or a world, the narration stays close to the character the scene follows.\n</POV>",
+            "role": "system",
+            "injection_position": 0,
+            "injection_depth": 4,
+            "forbid_overrides": false
+        },
+        {
             "identifier": "15a8065d-1d77-5db5-9d95-675f4424d44e",
             "system_prompt": false,
             "enabled": false,
@@ -756,6 +767,10 @@
                 },
                 {
                     "identifier": "b7b6ab7f-032b-5c37-aa89-1a0494782d21",
+                    "enabled": false
+                },
+                {
+                    "identifier": "58c8b5a6-df43-5e0f-b9b2-97c9e0e47b06",
                     "enabled": true
                 },
                 {
